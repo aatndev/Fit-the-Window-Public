@@ -1,5 +1,5 @@
+using System.Collections;
 using TMPro;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -37,6 +37,10 @@ public class GameManager : MonoBehaviour
     public AudioClip scoreAC;
     public AudioClip newAC;
     public AudioClip deathAC;
+    
+    [Header("Skybox")]
+    [SerializeField] private Material[] skyboxes;
+    private int skyboxI = 0;
 
     //scripts
     PlayerControl playerControl;
@@ -116,6 +120,8 @@ public class GameManager : MonoBehaviour
         playerObj.SetActive(false);
 
         menuPage.SetActive(true);
+
+        playerControl.dur = 2.5f;
     }
     public void Play()
     {
@@ -126,11 +132,17 @@ public class GameManager : MonoBehaviour
 
         Cursor.visible = false;
 
-        playPage.SetActive(true);
+        StartCoroutine(PlayPage());
         isPlaying = true;
         playerObj.SetActive(true);
 
         menuPage.SetActive(false);
+    }
+    IEnumerator PlayPage()
+    {
+        playPage.SetActive(true);
+        yield return new WaitForSeconds(3);
+        playPage.SetActive(false);
     }
 
     public void RecreateObstacles()
@@ -141,5 +153,24 @@ public class GameManager : MonoBehaviour
             Destroy(obstacleToRemove);
             Instantiate(obstacle, positionEL[i].position, transform.rotation, positionEL[i]);
         }
+    }
+
+    public void NextSkybox()
+    {
+        skyboxI++;
+        if(skyboxI >= skyboxes.Length)
+        {
+            skyboxI = 0;
+        }
+        RenderSettings.skybox = skyboxes[skyboxI];
+    }
+    public void PrevSkybox()
+    {
+        skyboxI--;
+        if(skyboxI < 0)
+        {
+            skyboxI = skyboxes.Length - 1;
+        }
+        RenderSettings.skybox = skyboxes[skyboxI];
     }
 }

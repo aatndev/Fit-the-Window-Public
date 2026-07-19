@@ -46,15 +46,9 @@ public class Obstacle : MonoBehaviour
     {
         float holeSize = Random.Range(minHoleSize, maxHoleSize);
 
-        float holeXPos = Random.Range(
-            -wallWidth/2 + holeSize/2,
-            wallWidth/2 - holeSize/2
-        );
+        float holeXPos = Random.Range(-wallWidth/2 + holeSize/2, wallWidth/2 - holeSize/2);
 
-        float holeYPos = Random.Range(
-            -wallHeight/2 + holeSize/2,
-            wallHeight/2 - holeSize/2
-        );
+        float holeYPos = Random.Range(-wallHeight/2 + holeSize/2, wallHeight/2 - holeSize/2);
 
         //top
         float topHeight = wallHeight /2 - (holeYPos + holeSize / 2);
