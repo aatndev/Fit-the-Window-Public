@@ -1,1 +1,1 @@
-This is the public repo of Set the Window by aatndev
+This is the public repo of Fit the Window by aatndev
